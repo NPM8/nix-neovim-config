@@ -53,8 +53,6 @@ local mappings = {
     mode = { "i" },
     { "<C-Space>", "<cmd>CodeCompanion<CR>", desc = "Inline chat", nowait = true, remap = false }
   },
-  --[[ { "<leader>A", group = "ChatGPT", nowait = true, remap = false }, ]]
-  --[[ { "<leader>Ac", "<cmd>ChatGPT<CR>", desc = "ChatGPT", nowait = true, remap = false }, ]]
   { "<leader>F",   "<cmd>lua require('telescope.builtin').live_grep { theme=ivy }<cr>",                                             desc = "Find Text",             nowait = true, remap = false },
   { "<leader>P",   "<cmd>lua require('telescope').extensions.projects.projects()<cr>",                                              desc = "Projects",              nowait = true, remap = false },
   { "<leader>b",   "<cmd>lua require('telescope.builtin').buffers(require('telescope.themes').get_dropdown{previewer = true})<cr>", desc = "Buffers",               nowait = true, remap = false },
@@ -97,17 +95,17 @@ local mappings = {
   { "<leader>gu",  "<cmd>lua require 'gitsigns'.undo_stage_hunk()<cr>",                                                             desc = "Undo Stage Hunk",       nowait = true, remap = false },
   { "<leader>gP",  "<cmd>Octo pr list<CR>",                                                                                         desc = "List PRs",              nowait = true, remap = false },
   { "<leader>l",   group = "LSP",                                                                                                   nowait = true,                  remap = false },
-  { "<leader>lF",  desc = "<cmd>Lspsaga finder ref+def+imp",                                                                        nowait = true,                  remap = false },
-  { "<leader>lI",  "<cmd>LspInstallInfo<cr>",                                                                                       desc = "Installer Info",        nowait = true, remap = false },
+  { "<leader>lF",  "<cmd>Lspsaga finder ref+def+imp<cr>", desc = "Find References, Definitions and Implementations",                                                                        nowait = true,                  remap = false },
+  { "<leader>lI",  "<cmd>checkhealth vim.lsp<cr>",                                                                                       desc = "LSP Health",        nowait = true, remap = false },
   { "<leader>lR",  "<cmd>Lspsaga rename ++project<cr>",                                                                             desc = "Project rename",        nowait = true, remap = false },
   { "<leader>la",  "<cmd>Lspsaga code_action<cr>",                                                                                  desc = "Code Action",           nowait = true, remap = false },
   { "<leader>ld",  "<cmd>Lspsaga peek_definition<cr>",                                                                              desc = "Preview Definition",    nowait = true, remap = false },
   { "<leader>lf",  "<cmd>lua vim.lsp.buf.format{async=true}<cr>",                                                                   desc = "Format",                nowait = true, remap = false },
   { "<leader>li",  "<cmd>LspInfo<cr>",                                                                                              desc = "Info",                  nowait = true, remap = false },
-  { "<leader>lj",  "<cmd>lua vim.lsp.diagnostic.goto_next()<CR>",                                                                   desc = "Next Diagnostic",       nowait = true, remap = false },
-  { "<leader>lk",  "<cmd>lua vim.lsp.diagnostic.goto_prev()<cr>",                                                                   desc = "Prev Diagnostic",       nowait = true, remap = false },
+  { "<leader>lj",  "<cmd>lua vim.diagnostic.jump({ count = 1 })<CR>",                                                                   desc = "Next Diagnostic",       nowait = true, remap = false },
+  { "<leader>lk",  "<cmd>lua vim.diagnostic.jump({ count = -1 })<cr>",                                                                   desc = "Prev Diagnostic",       nowait = true, remap = false },
   { "<leader>ll",  "<cmd>lua vim.lsp.codelens.run()<cr>",                                                                           desc = "CodeLens Action",       nowait = true, remap = false },
-  { "<leader>lq",  "<cmd>lua vim.lsp.diagnostic.set_loclist()<cr>",                                                                 desc = "Quickfix",              nowait = true, remap = false },
+  { "<leader>lq",  "<cmd>lua vim.diagnostic.setqflist()<cr>",                                                                 desc = "Quickfix",              nowait = true, remap = false },
   { "<leader>lr",  "<cmd>lua vim.lsp.buf.rename()<cr>",                                                                             desc = "Rename",                nowait = true, remap = false },
   { "<leader>ls",  group = "Show",                                                                                                  nowait = true,                  remap = false },
   { "<leader>lsS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>",                                                              desc = "Workspace Symbols",     nowait = true, remap = false },
@@ -117,10 +115,9 @@ local mappings = {
   { "<leader>q",   "<cmd>q!<CR>",                                                                                                   desc = "Quit",                  nowait = true, remap = false },
   { "<leader>r",   group = "Run",                                                                                                   nowait = true,                  remap = false },
   { "<leader>re",  group = "REST specific",                                                                                         nowait = true,                  remap = false },
-  { "<leader>rel", "<cmd>lua require('rest-nvim').last()<cr>",                                                                      desc = "Run last request REST", nowait = true, remap = false },
-  { "<leader>rep", "<cmd>lua require('rest-nvim').run(true)<cr>",                                                                   desc = "Run last request REST", nowait = true, remap = false },
+  { "<leader>rel", "<cmd>Rest last<cr>",                                                                      desc = "Run last request REST", nowait = true, remap = false },
   { "<leader>rf",  "<cmd>SnipRun<cr>",                                                                                              desc = "Snip Run",              nowait = true, remap = false },
-  { "<leader>rh",  "<cmd>lua require('rest-nvim').run()<cr>",                                                                       desc = "Run request REST",      nowait = true, remap = false },
+  { "<leader>rh",  "<cmd>Rest run<cr>",                                                                       desc = "Run request REST",      nowait = true, remap = false },
   { "<leader>s",   group = "Search",                                                                                                nowait = true,                  remap = false },
   { "<leader>sC",  "<cmd>Telescope commands<cr>",                                                                                   desc = "Commands",              nowait = true, remap = false },
   { "<leader>sM",  "<cmd>Telescope man_pages<cr>",                                                                                  desc = "Man Pages",             nowait = true, remap = false },
@@ -143,18 +140,6 @@ local mappings = {
   { "<leader>z",   "<cmd>ZenMode<cr>",                                                                                              desc = "ZenMode",               nowait = true, remap = false },
   --[[ { ]]
   --[[   mode = { "n", "v" }, ]]
-  --[[   { "<leader>Aa", "<cmd>ChatGPTRun add_tests<CR>", desc = "Add Tests", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Ad", "<cmd>ChatGPTRun docstring<CR>", desc = "Docstring", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Ae", "<cmd>ChatGPTEditWithInstruction<CR>", desc = "Edit with instruction", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Af", "<cmd>ChatGPTRun fix_bugs<CR>", desc = "Fix Bugs", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Ag", "<cmd>ChatGPTRun grammar_correction<CR>", desc = "Grammar Correction", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Ak", "<cmd>ChatGPTRun keywords<CR>", desc = "Keywords", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Al", "<cmd>ChatGPTRun code_readability_analysis<CR>", desc = "Code Readability Analysis", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Ao", "<cmd>ChatGPTRun optimize_code<CR>", desc = "Optimize Code", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Ar", "<cmd>ChatGPTRun roxygen_edit<CR>", desc = "Roxygen Edit", nowait = true, remap = false }, ]]
-  --[[   { "<leader>As", "<cmd>ChatGPTRun summarize<CR>", desc = "Summarize", nowait = true, remap = false }, ]]
-  --[[   { "<leader>At", "<cmd>ChatGPTRun translate<CR>", desc = "Translate", nowait = true, remap = false }, ]]
-  --[[   { "<leader>Ax", "<cmd>ChatGPTRun explain_code<CR>", desc = "Explain Code", nowait = true, remap = false }, ]]
   --[[ }, ]]
 }
 

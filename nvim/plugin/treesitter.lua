@@ -1,16 +1,18 @@
-local status_ok, configs = pcall(require, "nvim-treesitter.configs")
-if not status_ok then
-	return
-end
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("user.treesitter", { clear = true }),
+  callback = function(event)
+    local filetype = vim.bo[event.buf].filetype
+    local lang = vim.treesitter.language.get_lang(filetype)
+    if not lang or not vim.treesitter.language.add(lang) then
+      return
+    end
 
-configs.setup({
-	highlight = {
-		enable = true, -- false will disable the whole extension
-    additional_vim_regex_highlighting = {'org'},
-		disable = {}, -- list of language that will be disabled
-	},
-	autopairs = {
-		enable = true,
-	},
-	indent = { enable = true, disable = { "python", "css" } },
+    vim.treesitter.start(event.buf, lang)
+    if filetype == "org" then
+      vim.bo[event.buf].syntax = "ON"
+    end
+    if lang ~= "python" and lang ~= "css" and vim.treesitter.query.get(lang, "indents") then
+      vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
 })

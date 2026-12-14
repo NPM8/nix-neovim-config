@@ -2,7 +2,9 @@
   description = "Neovim derivation";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # Nixpkgs 26.05 is the last release with Intel Mac support.
+    nixpkgs-intel.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     flake-utils.url = "github:numtide/flake-utils";
 
     # Add bleeding-edge plugins here.
@@ -26,6 +28,7 @@
   outputs = inputs @ {
     self,
     nixpkgs,
+    nixpkgs-intel,
     flake-utils,
     ...
   }: let
@@ -40,8 +43,15 @@
     neovim-overlay = import ./nix/neovim-overlay.nix {inherit inputs;};
   in
     flake-utils.lib.eachSystem supportedSystems (system: let
-      pkgs = import nixpkgs {
+      nixpkgsForSystem = if system == "x86_64-darwin" then nixpkgs-intel else nixpkgs;
+      pkgs = import nixpkgsForSystem {
         inherit system;
+        config.allowUnfreePredicate = pkg:
+          builtins.elem (nixpkgs.lib.getName pkg) [
+            "copilot-language-server"
+            "intelephense"
+            "tree-sitter-http"
+          ];
         overlays = [
           neovim-overlay
         ];

@@ -14,6 +14,13 @@ M.setup = function()
 
 	local config = {
 		virtual_text = false,
+		jump = vim.fn.has("nvim-0.12") == 1 and {
+			on_jump = function(diagnostic, bufnr)
+				if diagnostic then
+					vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+				end
+			end,
+		} or { float = true },
 		signs = {
 			active = signs,
 		},
@@ -31,16 +38,6 @@ M.setup = function()
 	}
 
 	vim.diagnostic.config(config)
-
-	vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
-		border = "rounded",
-		width = 60,
-	})
-
-	vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, {
-		border = "rounded",
-		width = 60,
-	})
 end
 
 return M

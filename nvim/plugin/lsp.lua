@@ -1,4 +1,4 @@
-require("neodev").setup({})
+require("lazydev").setup({})
 
 -- Global LSP config (applies to all servers)
 vim.lsp.config('*', {
@@ -19,14 +19,6 @@ for _, server_name in ipairs(servers) do
   end
 end
 
--- Mason for auto-installing servers
-require("mason").setup()
-require("mason-lspconfig").setup({
-  ensure_installed = servers,
-  automatic_enable = true,
-})
-
--- Enable servers (idempotent with mason-lspconfig's automatic_enable)
 vim.lsp.enable(servers)
 
 -- Diagnostics and UI setup
@@ -43,8 +35,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
     vim.keymap.set("n", "K", "<cmd>Lspsaga hover_doc<CR>", opts)
-    vim.keymap.set("n", "gi", "<cmd>Lspsaga lsp_finder<CR>", opts)
-    vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts)
+    vim.keymap.set("n", "gi", "<cmd>Lspsaga finder<CR>", opts)
+    vim.keymap.set("n", "<C-k>", function()
+      vim.lsp.buf.signature_help({ border = "rounded", max_width = 60 })
+    end, opts)
     vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
     vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
     vim.keymap.set("n", "[d", "<cmd>Lspsaga diagnostic_jump_prev<CR>", opts)

@@ -21,8 +21,6 @@ with final.pkgs.lib; let
     sniprun
     # LSP
     nvim-lspconfig # enable LSP
-    mason-nvim
-    mason-lspconfig-nvim
     # null-ls-nvim # for formatters and linters
     none-ls-nvim # for formatters and linters
     lspsaga-nvim
@@ -73,7 +71,6 @@ with final.pkgs.lib; let
     statuscol-nvim # Status column | https://github.com/luukvbaal/statuscol.nvim/
     nvim-treesitter-context # nvim-treesitter-context
     oil-nvim # alternative tree directory manager
-    # nvim-tree-lua # file tree writen in lua
     # Buffer
     bufferline-nvim
     nvim-web-devicons
@@ -81,7 +78,6 @@ with final.pkgs.lib; let
     # ^ Buffer
     toggleterm-nvim
     project-nvim
-    impatient-nvim
     indent-blankline-nvim
     zen-mode-nvim
     # Screen
@@ -94,7 +90,7 @@ with final.pkgs.lib; let
     # ^ Color schemes
     # ^ UI
     # language support
-    neodev-nvim # adds support for Neovim's Lua API to lua-language-server | https://github.com/folke/neodev.nvim/
+    lazydev-nvim # Neovim Lua API completion
     # ^ language support
     # navigation/editing enhancement plugins
     vim-unimpaired # predefined ] and [ navigation keymaps | https://github.com/tpope/vim-unimpaired/
@@ -113,7 +109,6 @@ with final.pkgs.lib; let
     # libraries that other plugins depend on
     sqlite-lua
     plenary-nvim
-    nvim-web-devicons
     vim-repeat
     # ^ libraries that other plugins depend on
     # bleeding-edge plugins from flake inputs
@@ -121,10 +116,8 @@ with final.pkgs.lib; let
     # (mkNvimPlugin inputs.wf-nvim "wf.nvim") # (example) keymap hints | https://github.com/Cassin01/wf.nvim
     # ^ bleeding-edge plugins from flake inputs
     rest-nvim
+    fidget-nvim # REST request progress
 
-    # Better 
-    # mini-ai
-    mini-diff
     # better surrands 
     # NOTE: recosider jump to change the mapping used for it to allow surrands
     # mini-surround
@@ -154,17 +147,25 @@ with final.pkgs.lib; let
 
   ];
 
-  resolvedExtraLuaPackages = with pkgs.lua52Packages; [
-    lua-curl
-    nvim-nio
+  resolvedExtraLuaPackages = with pkgs.neovim-unwrapped.lua.pkgs; [
     mimetypes
     xml2lua
   ];
 
   extraPackages = with pkgs; [
-    # language servers, etc.
+    # Language servers
+    astro-language-server
+    gopls
+    intelephense
     lua-language-server
-    nil # nix LSP
+    nil
+    python3Packages.python-lsp-server
+    svelte-language-server
+    tailwindcss-language-server
+    typescript-language-server
+    vscode-langservers-extracted
+    yaml-language-server
+    # Formatters and other tools
     ripgrep
     fzf
     curl
@@ -173,6 +174,8 @@ with final.pkgs.lib; let
     stdenv.cc.cc.lib
     pam
     prettier
+    stylua
+    black
   ];
   extraPython3Packages = with pkgs.python311Packages; [
     python-lsp-server

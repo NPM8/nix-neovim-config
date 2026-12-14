@@ -9,7 +9,6 @@ vim.g.indent_blankline_filetype_exclude = {
 	"startify",
 	"dashboard",
 	"neogitstatus",
-	"NvimTree",
 	"Trouble",
 }
 vim.g.indentLine_enabled = 1
