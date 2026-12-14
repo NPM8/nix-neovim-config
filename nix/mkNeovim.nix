@@ -20,6 +20,9 @@ with lib;
     viAlias ? true,
     vimAlias ? true,
   }: let
+    # Match Neovim's LuaJIT ABI when adding paths for extra Lua packages.
+    luaPackages = pkgs.neovim-unwrapped.lua.pkgs;
+
     defaultPlugin = {
       plugin = null; # e.g. nvim-lspconfig
       config = null; # plugin config
@@ -86,7 +89,7 @@ with lib;
 
     extraMakeWrapperLuaCArgs = optionalString (resolvedExtraLuaPackages != []) ''
       --suffix LUA_CPATH ";" "${
-        lib.concatMapStringsSep ";" pkgs.luaPackages.getLuaCPath
+        lib.concatMapStringsSep ";" luaPackages.getLuaCPath
         resolvedExtraLuaPackages
       }"'';
 
@@ -94,7 +97,7 @@ with lib;
       optionalString (resolvedExtraLuaPackages != [])
       ''
         --suffix LUA_PATH ";" "${
-          concatMapStringsSep ";" pkgs.luaPackages.getLuaPath
+          concatMapStringsSep ";" luaPackages.getLuaPath
           resolvedExtraLuaPackages
         }"'';
   in
